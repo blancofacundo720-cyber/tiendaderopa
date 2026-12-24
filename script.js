@@ -7,19 +7,19 @@ const PRODUCTS = [
     name: "Bermuda Baggy",
     category: "Bottoms",
     price: 54000,
-    img: "img/bermuda baggy.png",
+    img: "img/bermuda.png",
     isCap: false,
-    allowColorSwap: false,
+    allowColorSwap: true,
     description: "Corte ancho de inspiración urbana con lavado gris desgastado.",
     sizes: ["38", "40", "42", "44", "46"],
-    colors: [{ name: "Gris lavado", hex: "#9ca3af", filter: "none" }]
+    colors: [{ name: "Gris lavado", hex: "#a7aeba", filter: "none" }]
   },
   {
     id: "camisa-lino",
     name: "Camisa de Lino",
     category: "Camisas",
     price: 68000,
-    img: "img/camisa de lino.png",
+    img: "img/Camisa de lino blanca.png",
     isCap: false,
     allowColorSwap: true,
     description: "Camisa manga corta de lino liviano, cuello abierto y caída fresca.",
@@ -35,42 +35,50 @@ const PRODUCTS = [
     name: "Remera Oversize",
     category: "Remeras",
     price: 42000,
-    img: "img/remera oversize.png",
+    img: "img/remera.png",
     isCap: false,
     allowColorSwap: true,
     description: "Calce boxy con hombros caídos y estampa frontal BAWE.",
     sizes: ["S", "M", "L", "XL"],
     colors: [
       { name: "Crema", hex: "#f5ebe0", filter: "none" },
-      { name: "Negro", hex: "#111111", filter: "grayscale(1) invert(0.92) contrast(1.15)" }
+      { name: "Negro", hex: "#111111", filter: "grayscale(1) invert(0.92) contrast(1.15)" },
+      {name: "Marrón", hex: "#693826", filter: "sepia(0.8) saturate(1.2) brightness(0.72)"
+}
+      
     ]
   },
   {
-    id: "remera-essential",
-    name: "Remera Essential",
+    id: "remera-The North Face",
+    name: "Remera The North Face ",
     category: "Remeras",
     price: 38000,
-    img: "img/Remera Essential .png",
+    img: "img/Camiseta negra The North Face aislada.png",
     isCap: false,
-    allowColorSwap: false,
+    allowColorSwap: true,
     description: "Algodón pesado negro con detalle minimalista al pecho.",
     sizes: ["S", "M", "L", "XL"],
-    colors: [{ name: "Negro", hex: "#111827", filter: "none" }]
-  },
+colors: [
+    { name: "Negro", hex: "#111827", filter: "none" },
+    { name: "Blanco", hex: "#FFFFFF", filter: "grayscale(1) invert(1) contrast(1.15)" },
+]
+},
+
   {
-    id: "pantalon-lino-crema",
-    name: "Pantalón de Lino Crema",
+    id: "pantalon-lino-blanco",
+    name: "Pantalón de Lino Blanco",
     category: "Bottoms",
     price: 74000,
-    img: "img/pantalon de lino crema.png",
+    img: "img/Pantalón blanco de lino con cordón.png",
     isCap: false,
     allowColorSwap: true,
     description: "Pantalón amplio con cintura elastizada y cordón ajustable.",
     sizes: ["S", "M", "L", "XL"],
     colors: [
-      { name: "Crema", hex: "#e7e5e4", filter: "none" },
+    { name: "Blanco", hex: "#f8fafc", filter: "none" },
       { name: "Piedra", hex: "#a8a29e", filter: "brightness(0.88) contrast(1.05)" },
-      { name: "Arena", hex: "#d6c3a5", filter: "sepia(0.26) saturate(1.1)" }
+      { name: "Arena", hex: "#d6c3a5", filter: "sepia(0.26) saturate(1.1)" },
+      { name: "Negro", hex: "#111111", filter: "grayscale(1) invert(0.92) contrast(1.15)" },
     ]
   },
   {
@@ -78,7 +86,7 @@ const PRODUCTS = [
     name: "Remera Mujer",
     category: "Remeras",
     price: 36000,
-    img: "img/remera mujer.png",
+    img: "img/Camiseta Adidas azul.png",
     isCap: false,
     allowColorSwap: true,
     description: "Silueta entallada de algodón suave con emblema central.",
@@ -90,12 +98,31 @@ const PRODUCTS = [
       { name: "Borgoña", hex: "#9f1239", filter: "hue-rotate(135deg) saturate(1.15)" }
     ]
   },
+
+{
+  id: "pantalon-lino-crema-corto",
+   name: "Pantalón de Lino corto Crema",
+    category: "Bottoms",
+    price: 15000,
+    img: "img/Pantalones cortos de lino beige.png",
+    isCap: false,
+    allowColorSwap: true,
+    description: "Pantalón comodo y fresco.",
+    sizes: ["S", "M", "L", "XL"],
+    colors: [
+      { name: "Crema", hex: "#e7e5e4", filter: "none" },
+     { name: "Negro", hex: "#111111", filter: "grayscale(1) invert(0.92) contrast(1.15)" },
+      { name: "Arena", hex: "#d6c3a5", filter: "sepia(0.26) saturate(1.1)" },
+    ]
+    
+  },
+
   {
     id: "gorra-trucker-vintage",
     name: "Gorra Trucker Vintage",
     category: "Gorras",
     price: 34000,
-    img: "img/gorra trucker vintage.png",
+    img: "img/Gorra trucker The North Face artesanal.png",
     isCap: true,
     allowColorSwap: false,
     description: "Efecto gastado con bordado frontal estilo NYC.",
@@ -107,7 +134,7 @@ const PRODUCTS = [
     name: "Gorra New Era",
     category: "Gorras",
     price: 69000,
-    img: "img/gorra nwe era.png",
+    img: "img/Gorra negra New Era con logo NY.png",
     isCap: true,
     allowColorSwap: false,
     description: "Estructura clásica con visera plana y logo blanco contrastante.",
@@ -291,8 +318,17 @@ function openModal(index) {
 }
 
 function applyPreviewColor() {
+  if (!modalProduct || !selectedColor) return;
+
+  // Si el color tiene una imagen propia, usamos esa imagen.
+  // Si no, mantenemos la imagen original y aplicamos el filtro configurado.
+  modalImg.src = selectedColor.img || modalProduct.img;
+  modalImg.alt = `${modalProduct.name} - ${selectedColor.name}`;
+  modalImg.style.filter = selectedColor.img
+    ? "none"
+    : (modalProduct.allowColorSwap ? (selectedColor.filter || "none") : "none");
+
   document.getElementById("selectedColorLabel").textContent = selectedColor.name;
-  modalImg.style.filter = modalProduct.allowColorSwap ? selectedColor.filter : "none";
 }
 
 function renderSwatches() {
